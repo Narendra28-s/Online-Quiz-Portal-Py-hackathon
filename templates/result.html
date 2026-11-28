@@ -1,0 +1,21 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-card">
+        <h1>Quiz Result</h1>
+
+        <h2>Your Score: {{ score }}</h2>
+        <h2>Your Grade: {{ grade }}</h2>
+
+        <p>Correct Answers: {{ correct }}</p>
+        <p>Wrong Answers: {{ wrong }}</p>
+        <p>Unanswered Questions: {{ unanswered }}</p>
+
+        <a href="{{ url_for('student_dashboard') }}" class="btn">
+            Back to Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}

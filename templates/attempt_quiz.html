@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>Attempt Quiz</h1>
+    <p>Answer all questions. Every question is mandatory.</p>
+
+    <form method="POST">
+        {% for question in questions %}
+        <div class="dashboard-card">
+            <h3>
+                {{ loop.index }}. {{ question['question'] }}
+            </h3>
+
+            <label>
+                <input type="radio" name="q{{ question['id'] }}"
+                       value="A" required>
+                A. {{ question['option_a'] }}
+            </label>
+            <br>
+
+            <label>
+                <input type="radio" name="q{{ question['id'] }}"
+                       value="B">
+                B. {{ question['option_b'] }}
+            </label>
+            <br>
+
+            <label>
+                <input type="radio" name="q{{ question['id'] }}"
+                       value="C">
+                C. {{ question['option_c'] }}
+            </label>
+            <br>
+
+            <label>
+                <input type="radio" name="q{{ question['id'] }}"
+                       value="D">
+                D. {{ question['option_d'] }}
+            </label>
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="btn">
+            Submit Quiz
+        </button>
+    </form>
+
+    <a href="{{ url_for('quiz_list') }}">Back to Quizzes</a>
+</div>
+{% endblock %}

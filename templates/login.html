@@ -1,0 +1,36 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="login-box">
+
+    <h1>Welcome Back!</h1>
+    <p>Login to Online Quiz Portal</p>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Enter Username"
+            required
+        >
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter Password"
+            required
+        >
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p>Student: student / Student@123</p>
+    <p>Teacher: teacher / Teacher@123</p>
+
+</div>
+
+{% endblock %}

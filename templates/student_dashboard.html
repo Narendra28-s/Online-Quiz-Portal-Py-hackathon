@@ -1,0 +1,41 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>Student Dashboard</h1>
+    <p>Welcome, {{ session.get('username') }}!</p>
+
+    <div class="dashboard-card">
+        <h2>Available Quizzes</h2>
+        <p>View quizzes and test your knowledge.</p>
+        <a href="{{ url_for('quiz_list') }}" class="btn">
+            View Quizzes
+        </a>
+    </div>
+
+    <div class="dashboard-card">
+        <h2>My Previous Attempts</h2>
+
+        {% if attempts %}
+            <table>
+                <tr>
+                    <th>Quiz</th>
+                    <th>Score</th>
+                    <th>Grade</th>
+                </tr>
+
+                {% for attempt in attempts %}
+                <tr>
+                    <td>{{ attempt['title'] }}</td>
+                    <td>{{ attempt['score'] }}</td>
+                    <td>{{ attempt['grade'] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>You have not attempted any quizzes yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
